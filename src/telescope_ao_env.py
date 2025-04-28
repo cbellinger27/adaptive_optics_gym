@@ -96,7 +96,7 @@ class State:
         self.wf_wfs_on_wfs = wf_wfs_on_wfs
 
 
-class AOEnvArtiom(gym.Env):
+class TelescopeAOEnv(gym.Env):
     metadata = {
         "wfs_modes": [PYRAMID_WFS, SH_WFS],
         "atmospheric_turbulence": [True, False],
@@ -105,7 +105,7 @@ class AOEnvArtiom(gym.Env):
     }
 
     def __init__(self, wfs_mode=SH_WFS, atmospheric_turbulence=True):
-        super(AOEnvArtiom, self).__init__()
+        super(TelescopeAOEnv, self).__init__()
 
         assert wfs_mode in self.metadata["wfs_modes"]
         self.wfs_mode = wfs_mode

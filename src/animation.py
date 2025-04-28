@@ -5,16 +5,19 @@ import IPython
 from hcipy import Wavefront, imshow_field, large_poisson
 from matplotlib import animation, pyplot as plt
 import numpy as np
-from exps_code.reconstruction.reconstruction_experiment import randomize_actuators
-from gym_AO.envs import AO_env_artiom
+from telescope_ao_env import TelescopeAOEnv, PYRAMID_WFS
 from matplotlib.animation import FuncAnimation
 import os
 
-env = AO_env_artiom.AOEnvArtiom(
-    wfs_mode=AO_env_artiom.PYRAMID_WFS, atmospheric_turbulence=False
+def randomize_actuators(env):
+    env.deformable_mirror.random(0.2 * env.telescope.wavelength_wfs)
+    random_actuators = env.deformable_mirror.actuators
+    return random_actuators
+
+env = TelescopeAOEnv(
+    wfs_mode=PYRAMID_WFS, atmospheric_turbulence=False
 )
 state, _ = env.reset(deformable_mirror_flat=False)
-
 
 INITIAL_ACTUATORS = randomize_actuators(env)
 #%%
@@ -67,7 +70,7 @@ for leakage, gain, atmospheric_turbulence, reconstruction_method in itertools.pr
     animation = animate_ao_system(env)
 
     # Create output directory if it doesn't exist
-    output_dir = "exps/reconstruction/strehl_ratio"
+    output_dir = "outputs/exps/reconstruction/strehl_ratio"
     os.makedirs(output_dir, exist_ok=True)
 
     # Save the animation
